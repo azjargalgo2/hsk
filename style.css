@@ -1,0 +1,424 @@
+
+
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+
+:root {
+  --red: #d94343;
+  --dark-red: #b83232;
+  --dark: #242424;
+  --gray: #777;
+  --light: #f8f6f6;
+  --white: #fff;
+  --border: #eeeeee;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: 'Nunito', 'Noto Sans SC', Arial, sans-serif;
+  background: var(--light);
+  color: var(--dark);
+  line-height: 1.7;
+}
+
+/* HEADER */
+
+header {
+  min-height: 75px;
+  padding: 12px 7%;
+  background: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  color: var(--red);
+}
+
+nav {
+  display: flex;
+  gap: 23px;
+  align-items: center;
+}
+
+nav a {
+  text-decoration: none;
+  color: #555;
+  font-size: 14px;
+  font-weight: 700;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--red);
+}
+
+/* HERO */
+
+.hero {
+  padding: 110px 8%;
+  background: linear-gradient(135deg, #fff, #fff1ef);
+  text-align: center;
+}
+
+.hero small {
+  color: var(--red);
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 900;
+  margin: 20px 0;
+}
+
+.hero p {
+  color: var(--gray);
+  line-height: 2;
+}
+
+/* BUTTONS */
+
+.primary,
+button {
+  display: inline-block;
+  background: var(--red);
+  color: white;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+  margin-top: 15px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.primary:hover,
+button:hover {
+  background: var(--dark-red);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #d9434340;
+}
+
+.secondary {
+  background: #f1eeee;
+  color: #333;
+}
+
+.secondary:hover {
+  background: #e5dddd;
+}
+
+/* SECTIONS */
+
+section {
+  padding: 65px 8%;
+}
+
+.section-title {
+  font-size: 29px;
+  font-weight: 900;
+  margin-bottom: 28px;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 4px;
+  background: var(--red);
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* CARDS */
+
+.cards {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  padding: 27px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: .3s;
+  box-shadow: 0 5px 20px #00000005;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px #00000010;
+}
+
+.card h2 {
+  color: var(--red);
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: var(--gray);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* LESSON PANEL */
+
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 30px;
+  margin-top: 25px;
+  display: none;
+  animation: appear .4s ease;
+}
+
+.panel h2 {
+  color: var(--red);
+  margin-bottom: 20px;
+}
+
+/* WORDS */
+
+.word {
+  padding: 18px 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.word:hover {
+  background: #fff8f7;
+}
+
+.chinese {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 29px;
+  font-weight: 900;
+  color: var(--dark-red);
+}
+
+.pinyin {
+  color: var(--red);
+  font-weight: 700;
+  margin: 5px 0;
+}
+
+.translation {
+  color: var(--gray);
+}
+
+/* FLASHCARD */
+
+.flashcard {
+  text-align: center;
+  background: linear-gradient(135deg, #fff2ef, #fffaf5);
+  border: 1px solid #f5dfdc;
+  border-radius: 20px;
+  padding: 50px 15px;
+  margin: 25px 0;
+}
+
+.flashcard .chinese {
+  font-size: 65px;
+  margin: 20px;
+}
+
+.flashcard p {
+  margin: 10px;
+}
+
+/* PROGRESS */
+
+.progress-box {
+  background: #eee;
+  height: 13px;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 18px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ed7777, #b83232);
+  width: 0%;
+  border-radius: 20px;
+  transition: .5s;
+}
+
+.stat {
+  font-size: 36px;
+  color: var(--red);
+  font-weight: 900;
+}
+
+/* QUIZ */
+
+.option {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: #f8f6f6;
+  color: #333;
+  margin: 12px 0;
+  padding: 15px 20px;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.option:hover {
+  background: #ffe9e7;
+  color: var(--red);
+}
+
+/* GAME */
+
+.game-area {
+  text-align: center;
+  padding: 35px;
+}
+
+.game-word {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 55px;
+  font-weight: 900;
+  color: var(--red);
+  margin: 25px;
+}
+
+/* INPUT */
+
+input {
+  padding: 14px;
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  margin: 12px 0;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px #d9434320;
+}
+
+/* FOOTER */
+
+footer {
+  background: #242424;
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+  line-height: 2;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+  header {
+    padding: 15px 5%;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  nav {
+    gap: 13px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 75px 5%;
+  }
+
+  .hero h1 {
+    font-size: 30px;
+  }
+
+  section {
+    padding: 45px 5%;
+  }
+
+  .section-title {
+    font-size: 25px;
+  }
+
+  .flashcard .chinese {
+    font-size: 48px;
+  }
+
+  .game-word {
+    font-size: 43px;
+  }
+
+  .word {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 400px) {
+  .card {
+    padding: 20px;
+  }
+
+  nav {
+    gap: 9px;
+  }
+}

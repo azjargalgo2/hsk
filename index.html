@@ -1,0 +1,1033 @@
+
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSK Chinese Academy</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+
+:root {
+  --red:#ce3540;
+  --darkred:#a51f30;
+  --pink:#fff0ef;
+  --cream:#fffaf5;
+  --dark:#292329;
+  --gray:#77717a;
+  --light:#fff8f5;
+  --border:#f0e3df;
+  --shadow:0 8px 28px rgba(130,35,45,.07);
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
+body {
+  font-family:'Nunito','Noto Sans SC',sans-serif;
+  background:var(--light);
+  color:var(--dark);
+  line-height:1.7;
+}
+
+header {
+  min-height:75px;
+  padding:12px 7%;
+  background:rgba(255,255,255,.96);
+  backdrop-filter:blur(12px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--border);
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.logo {
+  font-size:22px;
+  font-weight:900;
+  color:var(--red);
+  white-space:nowrap;
+}
+
+nav {
+  display:flex;
+  gap:19px;
+  flex-wrap:wrap;
+}
+
+nav a {
+  text-decoration:none;
+  color:#62575a;
+  font-size:13px;
+  font-weight:800;
+  transition:.2s;
+}
+
+nav a:hover {
+  color:var(--red);
+}
+
+.hero {
+  padding:110px 8%;
+  text-align:center;
+  background:
+    radial-gradient(circle at 10% 20%,#ffe2df,transparent 30%),
+    radial-gradient(circle at 90% 80%,#f9dfd3,transparent 30%),
+    linear-gradient(135deg,#fff8f3,#fff0ed);
+}
+
+.hero small {
+  color:var(--red);
+  font-weight:900;
+  letter-spacing:4px;
+}
+
+.hero h1 {
+  font-size:clamp(30px,5vw,52px);
+  line-height:1.3;
+  margin:22px auto;
+  font-weight:900;
+}
+
+.hero p {
+  color:var(--gray);
+  line-height:2;
+}
+
+section {
+  padding:65px 8%;
+}
+
+.section-title {
+  font-size:29px;
+  font-weight:900;
+  margin-bottom:27px;
+}
+
+.section-title:after {
+  content:"";
+  display:block;
+  width:55px;
+  height:4px;
+  background:var(--red);
+  border-radius:10px;
+  margin-top:9px;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:22px;
+}
+
+.card {
+  background:white;
+  padding:27px;
+  border:1px solid var(--border);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  transition:.3s;
+}
+
+.card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 13px 30px rgba(130,35,45,.12);
+}
+
+.card h2 {
+  color:var(--red);
+  margin-bottom:10px;
+}
+
+.card h3 {
+  margin-bottom:10px;
+}
+
+.card p {
+  color:var(--gray);
+  font-size:14px;
+  line-height:1.9;
+}
+
+.primary,button {
+  display:inline-block;
+  background:linear-gradient(135deg,#d94343,#ad202e);
+  color:white;
+  padding:12px 23px;
+  border:0;
+  border-radius:10px;
+  font-family:inherit;
+  font-size:14px;
+  font-weight:900;
+  text-decoration:none;
+  margin-top:13px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.primary:hover,button:hover {
+  transform:translateY(-2px);
+  background:var(--darkred);
+}
+
+.secondary {
+  background:#fff0ed;
+  color:var(--red);
+  box-shadow:none;
+}
+
+.secondary:hover {
+  background:#ffe0dc;
+  color:var(--darkred);
+}
+
+.panel {
+  display:none;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:27px;
+  margin-top:25px;
+  box-shadow:var(--shadow);
+  animation:appear .3s ease;
+}
+
+.panel h2 {
+  color:var(--red);
+  margin-bottom:15px;
+}
+
+.word {
+  padding:17px 10px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.chinese {
+  font-family:'Noto Sans SC',sans-serif;
+  font-size:28px;
+  font-weight:900;
+  color:var(--darkred);
+}
+
+.pinyin {
+  color:var(--red);
+  font-weight:800;
+}
+
+.translation {
+  color:var(--gray);
+}
+
+.flashcard {
+  text-align:center;
+  background:linear-gradient(135deg,#fff2ef,#fffaf3);
+  border:1px solid #f3d9d3;
+  border-radius:20px;
+  padding:45px 15px;
+  margin:20px 0;
+}
+
+.flashcard .chinese {
+  font-size:65px;
+  margin:18px;
+}
+
+.flashcard p {
+  margin:8px;
+}
+
+.progress-box {
+  background:#f1e8e6;
+  height:13px;
+  border-radius:20px;
+  overflow:hidden;
+  margin:18px 0;
+}
+
+.progress-fill {
+  height:100%;
+  background:linear-gradient(90deg,#e96a68,#b51e32);
+  width:0%;
+  border-radius:20px;
+  transition:.5s;
+}
+
+.stat {
+  font-size:38px;
+  color:var(--red);
+  font-weight:900;
+}
+
+.option {
+  display:block;
+  width:100%;
+  text-align:left;
+  background:#fff7f5;
+  color:var(--dark);
+  border:1px solid var(--border);
+  box-shadow:none;
+  margin:10px 0;
+}
+
+.option:hover {
+  background:#ffe8e4;
+  color:var(--red);
+}
+
+.option:disabled {
+  cursor:default;
+  opacity:1;
+}
+
+.game-area {
+  text-align:center;
+}
+
+.game-word {
+  font-family:'Noto Sans SC',sans-serif;
+  font-size:55px;
+  color:var(--red);
+  font-weight:900;
+  margin:20px;
+}
+
+input {
+  padding:14px;
+  width:100%;
+  border:1px solid var(--border);
+  border-radius:10px;
+  margin:12px 0;
+  font-family:inherit;
+  font-size:15px;
+  outline:none;
+}
+
+input:focus {
+  border-color:var(--red);
+  box-shadow:0 0 0 4px #ce354015;
+}
+
+.result {
+  font-weight:900;
+  margin-top:15px;
+}
+
+footer {
+  background:#2d2022;
+  color:white;
+  text-align:center;
+  padding:40px 20px;
+  line-height:2;
+}
+
+.hidden {
+  display:none !important;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(12px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+@media(max-width:750px) {
+  header {
+    flex-direction:column;
+    gap:12px;
+    padding:15px 5%;
+  }
+
+  nav {
+    justify-content:center;
+    gap:12px;
+  }
+
+  nav a {
+    font-size:12px;
+  }
+
+  .hero {
+    padding:75px 6%;
+  }
+
+  section {
+    padding:45px 5%;
+  }
+
+  .section-title {
+    font-size:25px;
+  }
+
+  .word {
+    align-items:flex-start;
+  }
+
+  .flashcard .chinese {
+    font-size:48px;
+  }
+
+  .game-word {
+    font-size:43px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🇨🇳 HSK Academy</div>
+  <nav>
+    <a href="#home">Нүүр</a>
+    <a href="#courses">Хичээл</a>
+    <a href="#flashcards">Flashcard</a>
+    <a href="#grammar">Grammar</a>
+    <a href="#listening">Listening</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#games">Games</a>
+    <a href="#progress">Ахиц</a>
+  </nav>
+</header>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+  <small>WELCOME TO HSK ACADEMY</small>
+  <h1>Хятад хэлийг хамтдаа сурцгаая. 🇨🇳</h1>
+  <p>
+    Хятад хэлээ өдөр бүр бага багаар хөгжүүл.<br>
+    HSK 1–3 түвшний хичээл, дасгал, тоглоом.
+  </p>
+  <a href="#courses" class="primary">Суралцаж эхлэх →</a>
+</div>
+
+<!-- PROGRESS -->
+
+<section id="progress">
+  <h2 class="section-title">Миний суралцах самбар</h2>
+
+  <div class="cards">
+    <div class="card">
+      <p>Сурсан үг</p>
+      <div class="stat" id="wordsCount">0</div>
+    </div>
+
+    <div class="card">
+      <p>Зөв хариулт</p>
+      <div class="stat" id="scoreCount">0</div>
+    </div>
+
+    <div class="card">
+      <p>Суралцсан хувь</p>
+      <div class="stat" id="progressCount">0%</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <h3>Миний ахиц</h3>
+    <div class="progress-box">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+    <p id="progressText">Эхний хичээлээ эхлүүлээрэй!</p>
+  </div>
+</section>
+
+<!-- COURSES -->
+
+<section id="courses">
+  <h2 class="section-title">Сургалтын түвшин</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h2>HSK 1 🌱</h2>
+      <p>Анхан шат. Мэндчилгээ, тоо, гэр бүл, өдөр тутмын үг.</p>
+      <button onclick="showLesson(1)">Хичээл үзэх</button>
+    </div>
+
+    <div class="card">
+      <h2>HSK 2 🌸</h2>
+      <p>Суурь шат. Цаг агаар, сургууль, дэлгүүр, аялал.</p>
+      <button onclick="showLesson(2)">Хичээл үзэх</button>
+    </div>
+
+    <div class="card">
+      <h2>HSK 3 ⭐</h2>
+      <p>Дунд шатны эхлэл. Өдөр тутмын харилцан яриа.</p>
+      <button onclick="showLesson(3)">Хичээл үзэх</button>
+    </div>
+  </div>
+
+  <div class="panel" id="lesson">
+    <h2 id="lessonTitle"></h2>
+    <div id="words"></div>
+  </div>
+</section>
+
+<!-- FLASHCARDS -->
+
+<section id="flashcards">
+  <h2 class="section-title">Flashcard · Үг цээжлэх</h2>
+
+  <div class="card">
+    <p>Хятад үгийг хараад утгыг нь санаарай.</p>
+
+    <div class="flashcard">
+      <p id="flashLevel">HSK Vocabulary</p>
+      <div class="chinese" id="flashChinese">你好</div>
+      <p class="pinyin" id="flashPinyin">nǐ hǎo</p>
+      <p id="flashMeaning" class="hidden">Сайн байна уу</p>
+      <button onclick="toggleMeaning()" id="meaningBtn">Утгыг харах</button>
+    </div>
+
+    <div style="text-align:center">
+      <button class="secondary" onclick="previousCard()">← Өмнөх</button>
+      <button onclick="nextCard()">Дараагийн →</button>
+      <button class="secondary" onclick="markLearned()">✓ Цээжилсэн</button>
+      <button class="secondary" onclick="speak(currentWord[0])">🔊 Сонсох</button>
+    </div>
+    <p id="flashMessage" class="result"></p>
+  </div>
+</section>
+
+<!-- GRAMMAR -->
+
+<section id="grammar">
+  <h2 class="section-title">Grammar · Дүрмийн хичээл</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>1. 是 (shì)</h3>
+      <p>Хэн эсвэл юу болохыг илэрхийлнэ.</p>
+      <p><b>我是学生。</b></p>
+      <p>Wǒ shì xuésheng.</p>
+      <p>Би сурагч.</p>
+    </div>
+
+    <div class="card">
+      <h3>2. 不 (bù)</h3>
+      <p>Үгүйсгэх утгатай үг.</p>
+      <p><b>我不是老师。</b></p>
+      <p>Wǒ bú shì lǎoshī.</p>
+      <p>Би багш биш.</p>
+    </div>
+
+    <div class="card">
+      <h3>3. 吗 (ma)</h3>
+      <p>Асуултын өгүүлбэр үүсгэнэ.</p>
+      <p><b>你好吗？</b></p>
+      <p>Nǐ hǎo ma?</p>
+      <p>Чи сайн уу?</p>
+    </div>
+
+    <div class="card">
+      <h3>4. 的 (de)</h3>
+      <p>Харьяалах утга илэрхийлнэ.</p>
+      <p><b>我的书</b></p>
+      <p>Wǒ de shū.</p>
+      <p>Миний ном.</p>
+    </div>
+  </div>
+</section>
+
+<!-- LISTENING -->
+
+<section id="listening">
+  <h2 class="section-title">Listening · Сонсгол 🎧</h2>
+
+  <div class="card">
+    <h3>Хятад үгийг сонсоод зөв орчуулгыг сонго.</h3>
+    <p>Эхлээд сонсох товчийг дараарай.</p>
+
+    <button onclick="playListening()">🔊 Сонсох</button>
+
+    <div id="listenOptions"></div>
+    <p id="listenResult" class="result"></p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+
+<section id="quiz">
+  <h2 class="section-title">Quiz · Мэдлэгээ шалгах 📝</h2>
+
+  <div class="card">
+    <p id="quizNumber">Асуулт 1</p>
+
+    <h3 id="question" style="margin:20px 0">
+      你好 гэдэг үг ямар утгатай вэ?
+    </h3>
+
+    <div id="options"></div>
+    <h3 id="quizResult" class="result"></h3>
+
+    <button onclick="nextQuestion()" id="nextQuiz">Дараагийн асуулт →</button>
+  </div>
+</section>
+
+<!-- GAMES -->
+
+<section id="games">
+  <h2 class="section-title">Games · Тоглоом 🎮</h2>
+
+  <div class="card game-area">
+    <h3>Үг таах тоглоом</h3>
+    <p>Доорх хятад үгийн монгол утгыг бичээрэй.</p>
+
+    <div class="game-word" id="gameWord">谢谢</div>
+
+    <input id="gameInput" placeholder="Монгол утгыг бич...">
+
+    <button onclick="checkGame()">Шалгах</button>
+    <button class="secondary" onclick="newGame()">Дараагийн үг</button>
+
+    <p id="gameResult" class="result"></p>
+  </div>
+</section>
+
+<footer>
+  <h2>🇨🇳 HSK Chinese Academy</h2>
+  <p>Хятад хэлийг хамтдаа сурцгаая!</p>
+  <p>HSK 1 · HSK 2 · HSK 3</p>
+  <p>© 2026 HSK Academy</p>
+</footer>
+
+<script>
+
+// VOCABULARY
+
+const vocabulary = {
+  1: [
+    ["你好","nǐ hǎo","Сайн байна уу"],
+    ["谢谢","xièxie","Баярлалаа"],
+    ["再见","zàijiàn","Баяртай"],
+    ["我","wǒ","Би"],
+    ["你","nǐ","Чи"],
+    ["他","tā","Тэр"],
+    ["是","shì","Мөн, бол"],
+    ["不","bù","Үгүй"],
+    ["学生","xuésheng","Сурагч"],
+    ["老师","lǎoshī","Багш"],
+    ["中国","Zhōngguó","Хятад"],
+    ["朋友","péngyou","Найз"]
+  ],
+
+  2: [
+    ["因为","yīnwèi","Учир нь"],
+    ["所以","suǒyǐ","Тиймээс"],
+    ["觉得","juéde","Санах, бодох"],
+    ["时间","shíjiān","Цаг хугацаа"],
+    ["帮助","bāngzhù","Туслах"],
+    ["准备","zhǔnbèi","Бэлтгэх"],
+    ["问题","wèntí","Асуулт, асуудал"],
+    ["运动","yùndòng","Спорт"],
+    ["旅游","lǚyóu","Аялал"],
+    ["生日","shēngrì","Төрсөн өдөр"]
+  ],
+
+  3: [
+    ["提高","tígāo","Сайжруулах"],
+    ["发现","fāxiàn","Олж мэдэх"],
+    ["认真","rènzhēn","Нухацтай"],
+    ["选择","xuǎnzé","Сонгох"],
+    ["影响","yǐngxiǎng","Нөлөөлөх"],
+    ["重要","zhòngyào","Чухал"],
+    ["当然","dāngrán","Мэдээж"],
+    ["终于","zhōngyú","Эцэст нь"],
+    ["环境","huánjìng","Орчин"],
+    ["习惯","xíguàn","Дадал"]
+  ]
+};
+
+const allWords = [
+  ...vocabulary[1],
+  ...vocabulary[2],
+  ...vocabulary[3]
+];
+
+// STORAGE
+
+let learned = JSON.parse(localStorage.getItem("hskLearned") || "[]");
+let score = Number(localStorage.getItem("hskScore") || 0);
+
+function saveData() {
+  localStorage.setItem("hskLearned",JSON.stringify(learned));
+  localStorage.setItem("hskScore",score);
+}
+
+function updateProgress() {
+  const percent = Math.round(learned.length / allWords.length * 100);
+
+  document.getElementById("wordsCount").textContent = learned.length;
+  document.getElementById("scoreCount").textContent = score;
+  document.getElementById("progressCount").textContent = percent + "%";
+  document.getElementById("progressBar").style.width = percent + "%";
+
+  document.getElementById("progressText").textContent =
+    percent === 100 ? "Баяр хүргэе! Бүх үгийг цээжиллээ! 🎉" :
+    "Нийт " + allWords.length + " үгнээс " + learned.length + " үг сурсан байна.";
+
+  saveData();
+}
+
+// LESSONS
+
+function showLesson(level) {
+  const panel = document.getElementById("lesson");
+  const wordsDiv = document.getElementById("words");
+
+  document.getElementById("lessonTitle").textContent =
+    "HSK " + level + " · Үгийн хичээл";
+
+  wordsDiv.innerHTML = "";
+
+  vocabulary[level].forEach(word => {
+    const div = document.createElement("div");
+    div.className = "word";
+
+    const left = document.createElement("div");
+    const chinese = document.createElement("div");
+    chinese.className = "chinese";
+    chinese.textContent = word[0];
+
+    const pinyin = document.createElement("p");
+    pinyin.className = "pinyin";
+    pinyin.textContent = word[1];
+
+    left.append(chinese,pinyin);
+
+    const right = document.createElement("div");
+    right.className = "translation";
+    right.textContent = word[2];
+
+    const listen = document.createElement("button");
+    listen.className = "secondary";
+    listen.textContent = "🔊";
+    listen.onclick = () => speak(word[0]);
+
+    const mark = document.createElement("button");
+    mark.className = "secondary";
+    mark.textContent = learned.includes(word[0]) ? "✓" : "Сурсан";
+    mark.onclick = () => {
+      if (!learned.includes(word[0])) {
+        learned.push(word[0]);
+        updateProgress();
+        mark.textContent = "✓";
+      }
+    };
+
+    right.append(mark,listen);
+    div.append(left,right);
+    wordsDiv.appendChild(div);
+  });
+
+  panel.style.display = "block";
+  panel.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+// FLASHCARDS
+
+let cardIndex = 0;
+let currentWord = allWords[0];
+
+function displayCard() {
+  currentWord = allWords[cardIndex];
+
+  document.getElementById("flashChinese").textContent = currentWord[0];
+  document.getElementById("flashPinyin").textContent = currentWord[1];
+  document.getElementById("flashMeaning").textContent = currentWord[2];
+  document.getElementById("flashMeaning").classList.add("hidden");
+  document.getElementById("meaningBtn").textContent = "Утгыг харах";
+  document.getElementById("flashLevel").textContent =
+    cardIndex < 12 ? "HSK 1" : cardIndex < 22 ? "HSK 2" : "HSK 3";
+
+  document.getElementById("flashMessage").textContent = "";
+}
+
+function toggleMeaning() {
+  const meaning = document.getElementById("flashMeaning");
+  meaning.classList.toggle("hidden");
+
+  document.getElementById("meaningBtn").textContent =
+    meaning.classList.contains("hidden") ? "Утгыг харах" : "Утгыг нуух";
+}
+
+function nextCard() {
+  cardIndex = (cardIndex + 1) % allWords.length;
+  displayCard();
+}
+
+function previousCard() {
+  cardIndex = (cardIndex - 1 + allWords.length) % allWords.length;
+  displayCard();
+}
+
+function markLearned() {
+  if (!learned.includes(currentWord[0])) {
+    learned.push(currentWord[0]);
+    updateProgress();
+    document.getElementById("flashMessage").textContent =
+      "✓ Амжилттай цээжиллээ!";
+  } else {
+    document.getElementById("flashMessage").textContent =
+      "Энэ үг өмнө нь бүртгэгдсэн байна.";
+  }
+}
+
+// CHINESE VOICE
+
+function speak(word) {
+  if (!("speechSynthesis" in window)) {
+    alert("Таны browser дуу унших боломжгүй байна.");
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(word);
+  speech.lang = "zh-CN";
+  speech.rate = 0.8;
+
+  speechSynthesis.speak(speech);
+}
+
+// QUIZ
+
+const questions = [
+  {q:"你好 гэдэг үг ямар утгатай вэ?",a:["Сайн байна уу","Баяртай","Баярлалаа"],correct:0},
+  {q:"谢谢 гэдэг үг ямар утгатай вэ?",a:["Уучлаарай","Баярлалаа","Сайн уу"],correct:1},
+  {q:"我 гэдэг үг ямар утгатай вэ?",a:["Чи","Тэр","Би"],correct:2},
+  {q:"老师 гэдэг үг ямар утгатай вэ?",a:["Багш","Сурагч","Найз"],correct:0},
+  {q:"中国 гэдэг үг ямар утгатай вэ?",a:["Монгол","Хятад","Солонгос"],correct:1},
+  {q:"朋友 гэдэг үг ямар утгатай вэ?",a:["Гэр бүл","Багш","Найз"],correct:2},
+  {q:"时间 гэдэг үг ямар утгатай вэ?",a:["Цаг хугацаа","Аялал","Спорт"],correct:0},
+  {q:"重要 гэдэг үг ямар утгатай вэ?",a:["Сайхан","Чухал","Хэцүү"],correct:1}
+];
+
+let quizIndex = 0;
+let quizAnswered = false;
+
+function displayQuestion() {
+  quizAnswered = false;
+
+  const q = questions[quizIndex];
+
+  document.getElementById("quizNumber").textContent =
+    "Асуулт " + (quizIndex+1) + " / " + questions.length;
+
+  document.getElementById("question").textContent = q.q;
+  document.getElementById("quizResult").textContent = "";
+  document.getElementById("nextQuiz").textContent =
+    quizIndex === questions.length-1 ? "Дахин эхлэх ↻" : "Дараагийн асуулт →";
+
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+
+  q.a.forEach((answer,index) => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent = answer;
+    btn.onclick = () => checkAnswer(index);
+    options.appendChild(btn);
+  });
+}
+
+function checkAnswer(index) {
+  if (quizAnswered) return;
+
+  quizAnswered = true;
+
+  const q = questions[quizIndex];
+  const buttons = document.querySelectorAll("#options button");
+
+  buttons.forEach((btn,i) => {
+    btn.disabled = true;
+
+    if (i === q.correct) {
+      btn.style.background = "#e2f7e8";
+      btn.style.color = "#237b43";
+    } else if (i === index) {
+      btn.style.background = "#ffe1e1";
+      btn.style.color = "#b32636";
+    }
+  });
+
+  if (index === q.correct) {
+    score++;
+    document.getElementById("quizResult").textContent =
+      "🎉 Зөв хариуллаа! +1 оноо";
+  } else {
+    document.getElementById("quizResult").textContent =
+      "😊 Дахиад хичээгээрэй! Зөв хариулт: " + q.a[q.correct];
+  }
+
+  updateProgress();
+}
+
+function nextQuestion() {
+  if (!quizAnswered) {
+    document.getElementById("quizResult").textContent =
+      "Эхлээд хариултаа сонгоорой!";
+    return;
+  }
+
+  quizIndex++;
+
+  if (quizIndex >= questions.length) {
+    quizIndex = 0;
+    document.getElementById("quizResult").textContent =
+      "Шинэ тойрог эхэллээ!";
+  }
+
+  displayQuestion();
+}
+
+// LISTENING
+
+const listeningQuestions = [
+  {word:"你好",answer:"Сайн байна уу",options:["Баяртай","Сайн байна уу","Баярлалаа"]},
+  {word:"谢谢",answer:"Баярлалаа",options:["Баярлалаа","Найз","Багш"]},
+  {word:"再见",answer:"Баяртай",options:["Сурагч","Баяртай","Сайн уу"]},
+  {word:"老师",answer:"Багш",options:["Багш","Найз","Би"]}
+];
+
+let listenIndex = 0;
+let listeningPlayed = false;
+let listenAnswered = false;
+
+function playListening() {
+  listeningPlayed = true;
+  speak(listeningQuestions[listenIndex].word);
+  document.getElementById("listenResult").textContent =
+    "Сонссоныхоо дараа зөв хариултаа сонгоорой.";
+}
+
+function displayListening() {
+  listeningPlayed = false;
+  listenAnswered = false;
+
+  document.getElementById("listenResult").textContent = "";
+  const area = document.getElementById("listenOptions");
+  area.innerHTML = "";
+
+  listeningQuestions[listenIndex].options.forEach(option => {
+    const btn = document.createElement("button");
+    btn.className = "option";
+    btn.textContent = option;
+    btn.onclick = () => checkListening(option);
+    area.appendChild(btn);
+  });
+}
+
+function checkListening(answer) {
+  if (!listeningPlayed) {
+    document.getElementById("listenResult").textContent =
+      "Эхлээд үгээ сонсоорой!";
+    return;
+  }
+
+  if (listenAnswered) return;
+  listenAnswered = true;
+
+  const q = listeningQuestions[listenIndex];
+
+  if (answer === q.answer) {
+    score++;
+    document.getElementById("listenResult").textContent =
+      "🎉 Маш сайн! Зөв хариуллаа.";
+  } else {
+    document.getElementById("listenResult").textContent =
+      "Зөв хариулт: " + q.answer;
+  }
+
+  updateProgress();
+
+  setTimeout(() => {
+    listenIndex = (listenIndex + 1) % listeningQuestions.length;
+    displayListening();
+  },1800);
+}
+
+// WORD GAME
+
+const gameWords = [
+  ["谢谢","Баярлалаа"],
+  ["你好","Сайн байна уу"],
+  ["再见","Баяртай"],
+  ["朋友","Найз"],
+  ["老师","Багш"],
+  ["学生","Сурагч"],
+  ["中国","Хятад"],
+  ["时间","Цаг хугацаа"]
+];
+
+let gameIndex = 0;
+let gameChecked = false;
+
+function displayGame() {
+  document.getElementById("gameWord").textContent =
+    gameWords[gameIndex][0];
+
+  document.getElementById("gameInput").value = "";
+  document.getElementById("gameResult").textContent = "";
+  gameChecked = false;
+}
+
+function checkGame() {
+  if (gameChecked) return;
+
+  const answer = document.getElementById("gameInput").value
+    .trim().toLowerCase();
+
+  if (!answer) {
+    document.getElementById("gameResult").textContent =
+      "Хариултаа бичээрэй!";
+    return;
+  }
+
+  const correct = gameWords[gameIndex][1].toLowerCase();
+
+  if (answer === correct) {
+    score++;
+    gameChecked = true;
+
+    document.getElementById("gameResult").textContent =
+      "🎉 Зөв! +1 оноо";
+
+    updateProgress();
+  } else {
+    document.getElementById("gameResult").textContent =
+      "Дахин оролдоорой! 😊";
+  }
+}
+
+function newGame() {
+  gameIndex = (gameIndex + 1) % gameWords.length;
+  displayGame();
+}
+
+// INITIALIZE
+
+displayCard();
+displayQuestion();
+displayListening();
+displayGame();
+updateProgress();
+
+</script>
+
+</body>
+</html>
